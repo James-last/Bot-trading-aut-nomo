@@ -1,0 +1,36 @@
+# PRODUÇÃO: plano Starter (sempre ligado) com disco para guardar a memória.
+services:
+  - type: web
+    name: velas
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    disk:
+      name: velas-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: API_TOKEN
+        generateValue: true
+      - key: BROKER
+        value: deriv
+      - key: SYMBOLS
+        value: frxXAUUSD,frxEURUSD,frxGBPUSD
+      - key: ALLOW_ORDERS
+        value: "true"
+      - key: DERIV_TOKEN
+        sync: false
+      - key: DERIV_APP_ID
+        sync: false
+      - key: DERIV_ACCOUNT_ID
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TOTP_SECRET
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: ACCOUNTS_JSON
+        sync: false

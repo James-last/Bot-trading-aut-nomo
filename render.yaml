@@ -1,0 +1,32 @@
+# TESTE: plano gratuito, sem disco. A memória apaga-se quando o serviço reinicia ou adormece (~15 min parado). Serve para testar a ligação sem gastar dinheiro.
+services:
+  - type: web
+    name: velas-teste
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: API_TOKEN
+        generateValue: true
+      - key: BROKER
+        value: deriv
+      - key: SYMBOLS
+        value: frxXAUUSD,frxEURUSD,frxGBPUSD
+      - key: ALLOW_ORDERS
+        value: "true"
+      - key: DERIV_TOKEN
+        sync: false
+      - key: DERIV_APP_ID
+        sync: false
+      - key: DERIV_ACCOUNT_ID
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TOTP_SECRET
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: ACCOUNTS_JSON
+        sync: false
